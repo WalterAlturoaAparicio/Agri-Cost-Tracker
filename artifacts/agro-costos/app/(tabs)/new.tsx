@@ -1,8 +1,7 @@
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
-  ScrollView,
   TouchableOpacity,
   StyleSheet,
   TextInput,
@@ -16,7 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import * as Haptics from "expo-haptics";
-import { KeyboardAwareScrollViewCompat } from "react-native-keyboard-controller";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 import { useColors } from "@/hooks/useColors";
 import { useApp } from "@/context/AppContext";
@@ -33,7 +32,6 @@ import {
   COST_STAGE_LABELS,
   formatCurrency,
   calculateTotalCost,
-  generateId,
 } from "@/lib/types";
 
 type Step = "basic" | "costs" | "location" | "photos" | "summary";
@@ -45,24 +43,6 @@ const STEPS: { id: Step; label: string; icon: string }[] = [
   { id: "photos", label: "Fotos", icon: "camera" },
   { id: "summary", label: "Resumen", icon: "checkmark-circle" },
 ];
-
-const STAGE_ICONS: Record<keyof CostBreakdown, string> = {
-  germinador: "seedling" as any,
-  vivero: "flower" as any,
-  preparacionTerreno: "hammer",
-  siembra: "nutrition" as any,
-  cosecha: "basket",
-  insumos: "flask",
-} as any;
-
-const STAGE_ICONS_FALLBACK: Record<keyof CostBreakdown, keyof typeof Ionicons.glyphMap> = {
-  germinador: "leaf-outline",
-  vivero: "flower-outline" as any,
-  preparacionTerreno: "hammer-outline",
-  siembra: "nutrition-outline" as any,
-  cosecha: "basket-outline",
-  insumos: "flask-outline",
-} as any;
 
 const STAGE_DISPLAY_ICONS: Record<keyof CostBreakdown, keyof typeof Ionicons.glyphMap> = {
   germinador: "leaf-outline",
@@ -217,7 +197,7 @@ export default function NewRegistrationScreen() {
         </View>
       </View>
 
-      <KeyboardAwareScrollViewCompat
+      <KeyboardAwareScrollView
         style={styles.scroll}
         contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomPad + 100 }]}
         keyboardShouldPersistTaps="handled"
@@ -278,7 +258,7 @@ export default function NewRegistrationScreen() {
                   onPress={() => setCropType(t)}
                 >
                   <Ionicons
-                    name={t === "permanente" ? "tree-outline" : "calendar-outline" as any}
+                    name={t === "permanente" ? "infinite-outline" : "refresh-outline"}
                     size={18}
                     color={cropType === t ? colors.primary : colors.mutedForeground}
                   />
@@ -425,7 +405,7 @@ export default function NewRegistrationScreen() {
             )}
           </View>
         )}
-      </KeyboardAwareScrollViewCompat>
+      </KeyboardAwareScrollView>
 
       <View style={[styles.footer, { backgroundColor: colors.background, paddingBottom: bottomPad + 90, borderTopColor: colors.border }]}>
         {step === "summary" ? (
