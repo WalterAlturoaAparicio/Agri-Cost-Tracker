@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "siEznWnC5B3FCLoSgbhjQ"
+uri = "file://artifacts/agro-costos/assets/images/icon.png"
+type = "image"
+title = "agrocostos app icon"
